@@ -4,10 +4,10 @@ def run(name,path,a,b):
     src=FILES.setdefault(path,open(path,encoding='utf-8').read())
     assert a in src,(name,a)
     open(path,'w',encoding='utf-8',newline='\n').write(src.replace(a,b,1))
-    r=subprocess.run('node --test',shell=True,capture_output=True,text=True)
+    r=subprocess.run('node --env-file-if-exists=.env --test',shell=True,capture_output=True,text=True)
     open(path,'w',encoding='utf-8',newline='\n').write(src)
     print(name,'->','CAUGHT' if r.returncode else 'MISSED')
-run("oldest first","messages.js","export const all = () => [...messages].reverse();","export const all = () => [...messages];")
+run("oldest first","db/queries.js","ORDER BY id DESC LIMIT $1","ORDER BY id LIMIT $1")
 run("no urlencoded parser","app.js",'app.use(express.urlencoded({ extended: false, limit: "8kb" }));','')
 run("no body limit","app.js",'limit: "8kb"','limit: "1mb"')
 run("redirect 302","routes/indexRouter.js",'res.redirect(303, "/");','res.redirect("/");')
@@ -20,7 +20,16 @@ run("message printed raw","views/partials/slip.ejs",'<p class="text"><%= message
 run("name printed raw on the board","views/partials/slip.ejs",'id="m<%= message.id %>"><%= message.user %></span>','id="m<%= message.id %>"><%- message.user %></span>')
 run("textarea value raw","views/form.ejs",'><%= text %></textarea>','><%- text %></textarea>')
 run("loose id","routes/indexRouter.js","/^[1-9]\\d{0,8}$/","/^\\d+$/")
-run("no cap on the board","messages.js","if (messages.length > LIMITS.kept) messages.shift();","")
+run("no cap in the database","db/queries.js","""    await client.query(
+      "DELETE FROM messages WHERE id <= (SELECT id FROM messages ORDER BY id DESC OFFSET $1 LIMIT 1)",
+      [LIMITS.kept],
+    );
+""","")
+run("cap only hidden, rows kept","db/queries.js","OFFSET $1 LIMIT 1)\",\n      [LIMITS.kept]","OFFSET $1 LIMIT 1)\",\n      [1e9]")
+run("string-built insert","db/queries.js","VALUES ($1, $2) RETURNING ${COLUMNS}`, [user, text]","VALUES ('${user}', '${text}') RETURNING ${COLUMNS}`")
+run("seed twice","db/schema.js","WHERE NOT EXISTS (SELECT 1 FROM messages);",";")
+run("populate exits 0 without url","db/populatedb.js","process.exit(2);","process.exit(0);")
+run("db error text shown","app.js",'res.status(status).type("text/plain").send(text);','res.status(status).type("text/plain").send(status === 500 ? String(err.message) : text);')
 run("UTC dates","messages.js",'timeZone: "Africa/Nairobi",','timeZone: "UTC",')
 run("12-hour clock","messages.js",'hourCycle: "h23",','hourCycle: "h12",')
 run("open link on opened message","views/message.ejs","{ message, open: false }","{ message, open: true }")

@@ -1,34 +1,6 @@
-// The board lives in memory, as the lesson asks: it starts with two messages and forgets
-// everything when the server restarts.
+// The rules for a message. Where messages are kept is db/queries.js.
+// The board keeps the newest 200, so a free database never fills up.
 export const LIMITS = { user: 40, text: 500, kept: 200 };
-
-let nextId = 1;
-const messages = [];
-
-const add = (user, text, added = new Date()) => {
-  const message = { id: nextId++, user, text, added };
-  messages.push(message);
-  // Memory is the only store, so the oldest go once the board is full.
-  if (messages.length > LIMITS.kept) messages.shift();
-  return message;
-};
-
-export const reset = () => {
-  messages.length = 0;
-  nextId = 1;
-  add("Amando", "Hi there!");
-  add("Charles", "Hello World!");
-};
-reset();
-
-// Only for tests and the empty-board check; nothing in the app empties the board.
-export const clear = () => {
-  messages.length = 0;
-};
-
-export const all = () => [...messages].reverse();
-export const find = (id) => messages.find((message) => message.id === id);
-export { add };
 
 // Counts what a person sees as characters, so an emoji is one, not two.
 export const length = (text) => [...text].length;
