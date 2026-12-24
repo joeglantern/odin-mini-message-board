@@ -1,0 +1,26 @@
+<%- include('partials/head', { writing: true }) -%>
+<% const warn = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5v4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="11.3" r="1" fill="currentColor"/></svg>'; -%>
+    <main id="main">
+      <div class="head"><h1>Write a message</h1></div>
+      <form class="slip" method="POST" action="/new" novalidate>
+        <p class="printed">While you were out</p>
+        <div class="form-field">
+          <label for="user">From</label>
+          <input id="user" name="messageUser" autocomplete="nickname" maxlength="<%= LIMITS.user %>" required value="<%= user %>"<% if (errors.user) { %> aria-invalid="true" aria-describedby="user-error"<% } %><% if (errors.user || (!errors.text && !user)) { %> autofocus<% } %>>
+          <% if (errors.user) { %><p class="error" id="user-error"><%- warn %><%= errors.user %></p><% } %>
+        </div>
+        <div class="form-field">
+          <label for="text">Message</label>
+          <textarea id="text" name="messageText" maxlength="<%= LIMITS.text %>" required aria-describedby="<%= errors.text ? 'text-error' : 'text-hint' %>"<% if (errors.text) { %> aria-invalid="true"<% } %><% if (errors.text && !errors.user) { %> autofocus<% } %>><%= text %></textarea>
+          <% if (errors.text) { %><p class="error" id="text-error"><%- warn %><%= errors.text %></p><% } %>
+          <p class="hint" id="text-hint"<% if (errors.text) { %> hidden<% } %>><%= length(text) %> of <%= LIMITS.text %></p>
+        </div>
+        <div class="actions">
+          <button class="button" type="submit">Post message</button>
+          <a class="quiet" href="/">Cancel</a>
+        </div>
+      </form>
+    </main>
+    <template id="warn"><%- warn %></template>
+    <script src="/form.js" defer></script>
+<%- include('partials/foot') -%>

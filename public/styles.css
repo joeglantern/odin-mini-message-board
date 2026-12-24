@@ -1,0 +1,359 @@
+/* Mini Messageboard: every message is a "While you were out" slip. */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --desk: #eef0ee;
+  --paper: #fbe4e9;
+  --print: #9b1236;
+  --rule: #e3a9b7;
+  --ink: #261a1d;
+  --soft: #5b4a4f;
+  --edge: max(1.25rem, calc((100% - 68rem) / 2));
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--desk);
+  color: var(--ink);
+  font: 400 1.0625rem/1.5 Barlow, "Segoe UI", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--ink);
+  color: #fff;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem var(--edge);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  font: 700 1.25rem/1 "Barlow Condensed", Barlow, sans-serif;
+  text-decoration: none;
+}
+
+.brand svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font: 600 1rem/1 Barlow, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #45333a;
+}
+
+.quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+
+main {
+  padding: 0.5rem var(--edge) 3.5rem;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+h1 {
+  margin: 0;
+  font: 700 2.5rem/1.1 "Barlow Condensed", Barlow, sans-serif;
+  text-wrap: balance;
+}
+
+.count {
+  margin: 0;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1.75rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.board li {
+  display: flex;
+}
+
+.board .slip {
+  flex: 1;
+}
+
+.slip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.375rem 1.125rem;
+  background: var(--paper);
+  border-radius: 2px;
+  box-shadow: 0 1px 1px rgb(60 20 30 / 0.12), 0 10px 18px -12px rgb(60 20 30 / 0.45);
+}
+
+/* The torn-off stub at the top of a real slip pad. */
+.slip::before {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  top: 0.5rem;
+  border-top: 2px dotted var(--rule);
+}
+
+/* Pinned by hand: every other slip leans a little, clearly enough to read as meant. */
+.board li:nth-child(3n + 1) .slip {
+  rotate: -1deg;
+}
+
+.board li:nth-child(3n + 2) .slip {
+  rotate: 0.8deg;
+}
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  max-width: 34rem;
+  padding: 2rem 1.75rem;
+  border: 2px dashed var(--rule);
+  border-radius: 4px;
+}
+
+.empty p {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.printed {
+  margin: 0 0 0.75rem;
+  color: var(--print);
+  font: 700 1.125rem/1.2 "Barlow Condensed", Barlow, sans-serif;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.375rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.label {
+  color: var(--print);
+  font: 600 0.9375rem/1.3 "Barlow Condensed", Barlow, sans-serif;
+}
+
+.from {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+time {
+  font-variant-numeric: tabular-nums;
+}
+
+.text {
+  margin: 0.875rem 0 1rem;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.board .text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.slip .quiet {
+  align-self: flex-start;
+  margin-top: auto;
+  color: var(--print);
+}
+
+/* One message, opened. */
+.one > * {
+  max-width: 34rem;
+}
+
+.one .slip {
+  padding: 2rem 1.75rem 1.5rem;
+}
+
+.one .text {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.back {
+  margin: 1.5rem 0 0;
+}
+
+/* The form is a blank slip. */
+form.slip {
+  max-width: 34rem;
+  gap: 1.125rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.form-field label {
+  color: var(--print);
+  font: 600 1rem/1.3 "Barlow Condensed", Barlow, sans-serif;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid #b98593;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+textarea {
+  min-height: 8.5rem;
+  resize: vertical;
+}
+
+[aria-invalid="true"] {
+  border: 2px solid var(--print);
+}
+
+.hint,
+.error {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.hint {
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.error {
+  display: flex;
+  gap: 0.375rem;
+  align-items: center;
+  color: var(--print);
+  font-weight: 600;
+}
+
+.error svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  align-items: center;
+}
+
+.lost > * {
+  max-width: 34rem;
+}
+
+.lost p {
+  margin: 0.75rem 0 0;
+}
+
+.path {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  padding: 1.5rem var(--edge) 2rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 40rem) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  .board li:nth-child(n) .slip {
+    rotate: none;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

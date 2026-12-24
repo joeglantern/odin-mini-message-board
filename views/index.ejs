@@ -1,0 +1,20 @@
+<%- include('partials/head') -%>
+    <main id="main">
+      <div class="head">
+        <h1>Messages</h1>
+        <p class="count"><%= messages.length %> on the board</p>
+      </div>
+      <% if (messages.length === 0) { %>
+      <div class="empty">
+        <p>Nothing on the board yet.</p>
+        <a class="button" href="/new">Write the first message</a>
+      </div>
+      <% } else { %>
+      <ol class="board" reversed>
+        <% for (const message of messages) { -%>
+        <li><%- include('partials/slip', { message, open: true }) %></li>
+        <% } -%>
+      </ol>
+      <% } %>
+    </main>
+<%- include('partials/foot') -%>

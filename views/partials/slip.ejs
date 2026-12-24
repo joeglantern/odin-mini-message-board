@@ -1,0 +1,7 @@
+<article class="slip" aria-labelledby="m<%= message.id %>">
+  <p class="printed">While you were out</p>
+  <div class="field"><span class="label">From</span><span class="from" id="m<%= message.id %>"><%= message.user %></span></div>
+  <div class="field"><span class="label">Date</span><time datetime="<%= message.added.toISOString() %>"><%= when(message.added) %></time></div>
+  <p class="text"><%= message.text %></p>
+  <% if (open) { %><a class="quiet" href="/messages/<%= message.id %>">Open<span class="visually-hidden"> the message from <%= message.user %></span></a><% } %>
+</article>
