@@ -32,4 +32,4 @@ Not done, and why: the project asks to push to GitHub and the next lesson deploy
 
 Designed on the Odin canvas first (boards MsgWays, MsgBoard, MsgBoardPhone, MsgNew, MsgNewErrors, MsgNewPhone, MsgOpen, MsgOpenPhone, MsgLost).
 
-12 tests; 19 planted faults, all caught.
+13 tests; 19 planted faults, all caught.
