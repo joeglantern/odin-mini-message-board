@@ -28,9 +28,20 @@ What it handles:
 - Times are shown in Nairobi time, 24-hour, with a machine-readable `<time>`.
 - Content-Security-Policy allows only this site, Google Fonts and posting to itself.
 
-Ready to deploy on a host such as Render: `npm ci --ignore-scripts` to build, `npm start` to run, with `HOST=0.0.0.0` (the host sets `PORT`) and `DATABASE_URL` pointing at a hosted PostgreSQL. Run `node db/populatedb.js <that-url>` once from this computer. Node 22 or newer.
+## Settings
 
-Not done, and why: the project asks to push to GitHub and the next lesson deploys it. Both need the owner's go-ahead, so this is a local repository only. There is no CSRF token yet; the board has no accounts, and forms are covered in a later lesson.
+| Variable | What it is |
+| --- | --- |
+| `DATABASE_URL` | The PostgreSQL address, `postgresql://user:password@host:5432/db` |
+| `DATABASE_SSL` | `true` for a hosted database that needs TLS. Leave it out locally. |
+| `DATABASE_SSL_VERIFY` | `false` only if the host signs its own certificate |
+| `PORT` | Port to listen on (3000 by default). Hosts set it themselves. |
+| `HOST` | `127.0.0.1` by default. A host needs `0.0.0.0`. |
+| `TEST_DATABASE_URL` | A separate database the tests empty and refill |
+
+Ready to deploy on a host such as Render: `npm ci --ignore-scripts` to build, `npm start` to run, with the settings above. Run `node db/populatedb.js <that-url>` once (with `DATABASE_SSL=true` set) to make the table. Node 22 or newer.
+
+Not done yet: the deploy, which waits on a host account. There is no CSRF token yet; the board has no accounts, and forms are covered in a later lesson.
 
 Designed on the Odin canvas first (boards MsgWays, MsgBoard, MsgBoardPhone, MsgNew, MsgNewErrors, MsgNewPhone, MsgOpen, MsgOpenPhone, MsgLost).
 
